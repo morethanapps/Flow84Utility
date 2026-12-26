@@ -1,0 +1,548 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01FE0B9C949B02AF2173562D /* UpdatePacketBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842268F8EF495692705DA558 /* UpdatePacketBuilder.swift */; };
+		03BD838883E08A56861E48CD /* MockTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60209178AACD09007BE65E93 /* MockTransport.swift */; };
+		092B2E6FD691E09B35FA40EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3BFE978CDBD1F0C8A1A509B2 /* Assets.xcassets */; };
+		1D1CB9FC983CAEEC3CBE73A9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7EC4AF81CE6C8163170E10 /* ContentView.swift */; };
+		1D8D348C4763DA8E228476A9 /* FirmwareValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFD311ADDC165F15F85B336F /* FirmwareValidator.swift */; };
+		2D7D8FF087418CA36FEC2738 /* SleepTimeout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3857FEA5FF4CEAF7EE86B694 /* SleepTimeout.swift */; };
+		31BE62E25469E022732CA6E1 /* TimeoutHashes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D6383FF23BB389B9F186EB5 /* TimeoutHashes.swift */; };
+		38835BE2435D4258DD252FD0 /* FirmwarePatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222446A679A8A3FE6E647BA6 /* FirmwarePatcher.swift */; };
+		4F25DE91DDACB7C37AD8B6AD /* KeyboardDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E31E565D6F987CAE94994B7 /* KeyboardDevice.swift */; };
+		5D4F1F655426310708DC2729 /* TransportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54E8BBB726133CB2F54F65C9 /* TransportTests.swift */; };
+		6E64BCE6564425CBE9516A41 /* StockDownload.swift in Sources */ = {isa = PBXBuildFile; fileRef = E939DCBB3068474E3C2F993F /* StockDownload.swift */; };
+		73EB137B036DF84957AE1831 /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56A07D2D33E8C9B5A1B6A39 /* MainViewModel.swift */; };
+		75258659329B3057E204FD63 /* MockTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60209178AACD09007BE65E93 /* MockTransport.swift */; };
+		798C12ADC1E9592C49443440 /* USBInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7E27391D182CE642A9D540 /* USBInstaller.swift */; };
+		86623B4D25E0FF1D27730B51 /* StockDownload.swift in Sources */ = {isa = PBXBuildFile; fileRef = E939DCBB3068474E3C2F993F /* StockDownload.swift */; };
+		8A6F10ED2C21F82D827FED96 /* SleepTimeout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3857FEA5FF4CEAF7EE86B694 /* SleepTimeout.swift */; };
+		8D93F6E36820B21EE66DEFF1 /* UpdatePacketBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842268F8EF495692705DA558 /* UpdatePacketBuilder.swift */; };
+		8F0C1DF8F328D621E2ABD8CF /* KeyboardDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E31E565D6F987CAE94994B7 /* KeyboardDevice.swift */; };
+		905A8C0C3DEB2D4CBCA2CFC6 /* Flow84UtilityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0CF0170A3B1C7C6CE5FA17D /* Flow84UtilityApp.swift */; };
+		9C46E8A9B4F3C1BA3F7DC72B /* HIDManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682500A0CFDBFE44465F2B16 /* HIDManager.swift */; };
+		AB11D081A628C9658463302A /* FirmwarePatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222446A679A8A3FE6E647BA6 /* FirmwarePatcher.swift */; };
+		AC32BF6FFE237CD8259AE050 /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE4E69428AF96B276BE17F5 /* DiagnosticsView.swift */; };
+		AEA8AD8D400F97491328A349 /* FirmwareValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFD311ADDC165F15F85B336F /* FirmwareValidator.swift */; };
+		B0AA3B9663B12C1C25A60B7B /* CRC32.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1765669ACFBF1C638F4FF632 /* CRC32.swift */; };
+		CA0AA0586C5F654ED8C35A71 /* THIRD_PARTY_LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 624272A36526A123329550B2 /* THIRD_PARTY_LICENSE.txt */; };
+		D9F0A5466E30D75FE20CE283 /* FirmwareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D51C200327E5A16C43221D8 /* FirmwareView.swift */; };
+		E590B8B73F9675097C1B353A /* FirmwareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D2368383D759BA50C9DB9DF /* FirmwareTests.swift */; };
+		E9EBCCDFE103818EB67C598F /* USBInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7E27391D182CE642A9D540 /* USBInstaller.swift */; };
+		F5FAE170F027096465831159 /* HIDManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682500A0CFDBFE44465F2B16 /* HIDManager.swift */; };
+		FB8CBACD129A2B66EB430FCB /* TimeoutHashes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D6383FF23BB389B9F186EB5 /* TimeoutHashes.swift */; };
+		FDBB607FFCD08797286D0B35 /* CRC32.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1765669ACFBF1C638F4FF632 /* CRC32.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0D7EC4AF81CE6C8163170E10 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1765669ACFBF1C638F4FF632 /* CRC32.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CRC32.swift; sourceTree = "<group>"; };
+		222446A679A8A3FE6E647BA6 /* FirmwarePatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwarePatcher.swift; sourceTree = "<group>"; };
+		3857FEA5FF4CEAF7EE86B694 /* SleepTimeout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTimeout.swift; sourceTree = "<group>"; };
+		3BFE978CDBD1F0C8A1A509B2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		54E8BBB726133CB2F54F65C9 /* TransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportTests.swift; sourceTree = "<group>"; };
+		60209178AACD09007BE65E93 /* MockTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockTransport.swift; sourceTree = "<group>"; };
+		624272A36526A123329550B2 /* THIRD_PARTY_LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = THIRD_PARTY_LICENSE.txt; sourceTree = "<group>"; };
+		682500A0CFDBFE44465F2B16 /* HIDManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HIDManager.swift; sourceTree = "<group>"; };
+		7A7E27391D182CE642A9D540 /* USBInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBInstaller.swift; sourceTree = "<group>"; };
+		7B02E0BC686CF3B3161A99DE /* Flow84UtilityTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Flow84UtilityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D6383FF23BB389B9F186EB5 /* TimeoutHashes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeoutHashes.swift; sourceTree = "<group>"; };
+		842268F8EF495692705DA558 /* UpdatePacketBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePacketBuilder.swift; sourceTree = "<group>"; };
+		8E31E565D6F987CAE94994B7 /* KeyboardDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDevice.swift; sourceTree = "<group>"; };
+		9D2368383D759BA50C9DB9DF /* FirmwareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwareTests.swift; sourceTree = "<group>"; };
+		9D51C200327E5A16C43221D8 /* FirmwareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwareView.swift; sourceTree = "<group>"; };
+		CEE4E69428AF96B276BE17F5 /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
+		E0CF0170A3B1C7C6CE5FA17D /* Flow84UtilityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow84UtilityApp.swift; sourceTree = "<group>"; };
+		E939DCBB3068474E3C2F993F /* StockDownload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockDownload.swift; sourceTree = "<group>"; };
+		EFD311ADDC165F15F85B336F /* FirmwareValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwareValidator.swift; sourceTree = "<group>"; };
+		F56A07D2D33E8C9B5A1B6A39 /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		F99CFD88C9EDB21E32502C7D /* Flow84 Utility.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Flow84 Utility.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		396F5EF00E9C04FCFB42D37F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F99CFD88C9EDB21E32502C7D /* Flow84 Utility.app */,
+				7B02E0BC686CF3B3161A99DE /* Flow84UtilityTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3F234CF3454528FA188374EA /* Flow84Utility */ = {
+			isa = PBXGroup;
+			children = (
+				AD308137E32E9777DB4E525C /* App */,
+				97ECCAD7ACDD6BF9079CD56C /* Models */,
+				A2FBDEEDA3EEF295180756DE /* Resources */,
+				E17B4572F21FDA5663EC4A27 /* Services */,
+				7F88035C98266AECD7F747C1 /* Transport */,
+				43E7966EC279ECAE36C5F539 /* ViewModels */,
+				FBC7D230416101DBA49656D2 /* Views */,
+			);
+			path = Flow84Utility;
+			sourceTree = "<group>";
+		};
+		43E7966EC279ECAE36C5F539 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F56A07D2D33E8C9B5A1B6A39 /* MainViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		7F88035C98266AECD7F747C1 /* Transport */ = {
+			isa = PBXGroup;
+			children = (
+				60209178AACD09007BE65E93 /* MockTransport.swift */,
+				842268F8EF495692705DA558 /* UpdatePacketBuilder.swift */,
+				7A7E27391D182CE642A9D540 /* USBInstaller.swift */,
+			);
+			path = Transport;
+			sourceTree = "<group>";
+		};
+		97ECCAD7ACDD6BF9079CD56C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8E31E565D6F987CAE94994B7 /* KeyboardDevice.swift */,
+				3857FEA5FF4CEAF7EE86B694 /* SleepTimeout.swift */,
+				7D6383FF23BB389B9F186EB5 /* TimeoutHashes.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A2FBDEEDA3EEF295180756DE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3BFE978CDBD1F0C8A1A509B2 /* Assets.xcassets */,
+				624272A36526A123329550B2 /* THIRD_PARTY_LICENSE.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AD308137E32E9777DB4E525C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E0CF0170A3B1C7C6CE5FA17D /* Flow84UtilityApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DC4FE08C7D84DD47AE2B7E47 /* Flow84UtilityTests */ = {
+			isa = PBXGroup;
+			children = (
+				9D2368383D759BA50C9DB9DF /* FirmwareTests.swift */,
+				54E8BBB726133CB2F54F65C9 /* TransportTests.swift */,
+			);
+			path = Flow84UtilityTests;
+			sourceTree = "<group>";
+		};
+		E17B4572F21FDA5663EC4A27 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1765669ACFBF1C638F4FF632 /* CRC32.swift */,
+				222446A679A8A3FE6E647BA6 /* FirmwarePatcher.swift */,
+				EFD311ADDC165F15F85B336F /* FirmwareValidator.swift */,
+				682500A0CFDBFE44465F2B16 /* HIDManager.swift */,
+				E939DCBB3068474E3C2F993F /* StockDownload.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		EEA5666E8B79067ADD117F86 = {
+			isa = PBXGroup;
+			children = (
+				3F234CF3454528FA188374EA /* Flow84Utility */,
+				DC4FE08C7D84DD47AE2B7E47 /* Flow84UtilityTests */,
+				396F5EF00E9C04FCFB42D37F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FBC7D230416101DBA49656D2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0D7EC4AF81CE6C8163170E10 /* ContentView.swift */,
+				CEE4E69428AF96B276BE17F5 /* DiagnosticsView.swift */,
+				9D51C200327E5A16C43221D8 /* FirmwareView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		425F2275D88632D764FEB2CF /* Flow84Utility */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4AFEB6CA339D5FC222FA4B57 /* Build configuration list for PBXNativeTarget "Flow84Utility" */;
+			buildPhases = (
+				2CEBA89C5F33B7DA0270B46D /* Sources */,
+				14B074CF9E7043E63475BB55 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Flow84Utility;
+			packageProductDependencies = (
+			);
+			productName = Flow84Utility;
+			productReference = F99CFD88C9EDB21E32502C7D /* Flow84 Utility.app */;
+			productType = "com.apple.product-type.application";
+		};
+		76860A4799BF0144A95EBBB7 /* Flow84UtilityTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2CB1C65BA667A4F6FBF665E5 /* Build configuration list for PBXNativeTarget "Flow84UtilityTests" */;
+			buildPhases = (
+				6C9208A8DA79A618EE781EA1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Flow84UtilityTests;
+			packageProductDependencies = (
+			);
+			productName = Flow84UtilityTests;
+			productReference = 7B02E0BC686CF3B3161A99DE /* Flow84UtilityTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		54B0F110B14CD36945161B4C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					425F2275D88632D764FEB2CF = {
+						ProvisioningStyle = Manual;
+					};
+					76860A4799BF0144A95EBBB7 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 3981A92345F685A016F27809 /* Build configuration list for PBXProject "Flow84Utility" */;
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ko,
+			);
+			mainGroup = EEA5666E8B79067ADD117F86;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 396F5EF00E9C04FCFB42D37F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				425F2275D88632D764FEB2CF /* Flow84Utility */,
+				76860A4799BF0144A95EBBB7 /* Flow84UtilityTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		14B074CF9E7043E63475BB55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				092B2E6FD691E09B35FA40EE /* Assets.xcassets in Resources */,
+				CA0AA0586C5F654ED8C35A71 /* THIRD_PARTY_LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2CEBA89C5F33B7DA0270B46D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDBB607FFCD08797286D0B35 /* CRC32.swift in Sources */,
+				1D1CB9FC983CAEEC3CBE73A9 /* ContentView.swift in Sources */,
+				AC32BF6FFE237CD8259AE050 /* DiagnosticsView.swift in Sources */,
+				AB11D081A628C9658463302A /* FirmwarePatcher.swift in Sources */,
+				1D8D348C4763DA8E228476A9 /* FirmwareValidator.swift in Sources */,
+				D9F0A5466E30D75FE20CE283 /* FirmwareView.swift in Sources */,
+				905A8C0C3DEB2D4CBCA2CFC6 /* Flow84UtilityApp.swift in Sources */,
+				9C46E8A9B4F3C1BA3F7DC72B /* HIDManager.swift in Sources */,
+				8F0C1DF8F328D621E2ABD8CF /* KeyboardDevice.swift in Sources */,
+				73EB137B036DF84957AE1831 /* MainViewModel.swift in Sources */,
+				03BD838883E08A56861E48CD /* MockTransport.swift in Sources */,
+				2D7D8FF087418CA36FEC2738 /* SleepTimeout.swift in Sources */,
+				86623B4D25E0FF1D27730B51 /* StockDownload.swift in Sources */,
+				FB8CBACD129A2B66EB430FCB /* TimeoutHashes.swift in Sources */,
+				E9EBCCDFE103818EB67C598F /* USBInstaller.swift in Sources */,
+				8D93F6E36820B21EE66DEFF1 /* UpdatePacketBuilder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6C9208A8DA79A618EE781EA1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0AA3B9663B12C1C25A60B7B /* CRC32.swift in Sources */,
+				38835BE2435D4258DD252FD0 /* FirmwarePatcher.swift in Sources */,
+				E590B8B73F9675097C1B353A /* FirmwareTests.swift in Sources */,
+				AEA8AD8D400F97491328A349 /* FirmwareValidator.swift in Sources */,
+				F5FAE170F027096465831159 /* HIDManager.swift in Sources */,
+				4F25DE91DDACB7C37AD8B6AD /* KeyboardDevice.swift in Sources */,
+				75258659329B3057E204FD63 /* MockTransport.swift in Sources */,
+				8A6F10ED2C21F82D827FED96 /* SleepTimeout.swift in Sources */,
+				6E64BCE6564425CBE9516A41 /* StockDownload.swift in Sources */,
+				31BE62E25469E022732CA6E1 /* TimeoutHashes.swift in Sources */,
+				5D4F1F655426310708DC2729 /* TransportTests.swift in Sources */,
+				798C12ADC1E9592C49443440 /* USBInstaller.swift in Sources */,
+				01FE0B9C949B02AF2173562D /* UpdatePacketBuilder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		35BBBD60389339ADBAF7C4B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Flow84Utility.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flow84 Utility";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.morethan.Flow84Utility;
+				PRODUCT_NAME = "Flow84 Utility";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		54263E3861CD37B0B1B7A47A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B14EC569C52426CC667517D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		B4A3E7CCDF05E53B22B88320 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Flow84Utility.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flow84 Utility";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.morethan.Flow84Utility;
+				PRODUCT_NAME = "Flow84 Utility";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F546BF283C645FFAC6047366 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.morethan.Flow84UtilityTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FA4BE80CBDC1D3DF05455B5A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.morethan.Flow84UtilityTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2CB1C65BA667A4F6FBF665E5 /* Build configuration list for PBXNativeTarget "Flow84UtilityTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F546BF283C645FFAC6047366 /* Debug */,
+				FA4BE80CBDC1D3DF05455B5A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3981A92345F685A016F27809 /* Build configuration list for PBXProject "Flow84Utility" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				54263E3861CD37B0B1B7A47A /* Debug */,
+				B14EC569C52426CC667517D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4AFEB6CA339D5FC222FA4B57 /* Build configuration list for PBXNativeTarget "Flow84Utility" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35BBBD60389339ADBAF7C4B0 /* Debug */,
+				B4A3E7CCDF05E53B22B88320 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 54B0F110B14CD36945161B4C /* Project object */;
+}
