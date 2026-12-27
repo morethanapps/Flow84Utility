@@ -5,6 +5,12 @@ struct ContentView: View {
     @State private var firmwareShown = false
     @Environment(\.openWindow) private var openWindow
 
+    private static let keyboardMark: NSImage = {
+        guard let url = Bundle.main.url(forResource: "KeyboardMark", withExtension: "png"),
+              let image = NSImage(contentsOf: url) else { return NSApplication.shared.applicationIconImage }
+        return image
+    }()
+
     private var needsPermission: Bool {
         model.targetID != nil && model.access != .granted && !model.running
     }
@@ -12,11 +18,11 @@ struct ContentView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 14) {
-                Image(nsImage: NSApplication.shared.applicationIconImage)
+                Image(nsImage: Self.keyboardMark)
                     .resizable()
                     .interpolation(.high)
                     .scaledToFit()
-                    .frame(width: 46, height: 46)
+                    .frame(width: 92, height: 92)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
