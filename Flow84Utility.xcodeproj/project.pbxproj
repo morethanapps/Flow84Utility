@@ -27,6 +27,7 @@
 		8F0C1DF8F328D621E2ABD8CF /* KeyboardDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E31E565D6F987CAE94994B7 /* KeyboardDevice.swift */; };
 		905A8C0C3DEB2D4CBCA2CFC6 /* Flow84UtilityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0CF0170A3B1C7C6CE5FA17D /* Flow84UtilityApp.swift */; };
 		9C46E8A9B4F3C1BA3F7DC72B /* HIDManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682500A0CFDBFE44465F2B16 /* HIDManager.swift */; };
+		A2793F03DF815D930EE0CE98 /* KeyboardMark.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BC37E60A6F8F84CAF7BAC59 /* KeyboardMark.png */; };
 		AB11D081A628C9658463302A /* FirmwarePatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222446A679A8A3FE6E647BA6 /* FirmwarePatcher.swift */; };
 		AC32BF6FFE237CD8259AE050 /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE4E69428AF96B276BE17F5 /* DiagnosticsView.swift */; };
 		AEA8AD8D400F97491328A349 /* FirmwareValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFD311ADDC165F15F85B336F /* FirmwareValidator.swift */; };
@@ -45,6 +46,7 @@
 		1765669ACFBF1C638F4FF632 /* CRC32.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CRC32.swift; sourceTree = "<group>"; };
 		222446A679A8A3FE6E647BA6 /* FirmwarePatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwarePatcher.swift; sourceTree = "<group>"; };
 		3857FEA5FF4CEAF7EE86B694 /* SleepTimeout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTimeout.swift; sourceTree = "<group>"; };
+		3BC37E60A6F8F84CAF7BAC59 /* KeyboardMark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = KeyboardMark.png; sourceTree = "<group>"; };
 		3BFE978CDBD1F0C8A1A509B2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		54E8BBB726133CB2F54F65C9 /* TransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportTests.swift; sourceTree = "<group>"; };
 		60209178AACD09007BE65E93 /* MockTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockTransport.swift; sourceTree = "<group>"; };
@@ -121,6 +123,7 @@
 			isa = PBXGroup;
 			children = (
 				3BFE978CDBD1F0C8A1A509B2 /* Assets.xcassets */,
+				3BC37E60A6F8F84CAF7BAC59 /* KeyboardMark.png */,
 				624272A36526A123329550B2 /* THIRD_PARTY_LICENSE.txt */,
 			);
 			path = Resources;
@@ -255,6 +258,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				092B2E6FD691E09B35FA40EE /* Assets.xcassets in Resources */,
+				A2793F03DF815D930EE0CE98 /* KeyboardMark.png in Resources */,
 				CA0AA0586C5F654ED8C35A71 /* THIRD_PARTY_LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
