@@ -166,3 +166,29 @@ struct CustomTimeoutTests {
         #expect(transport.sent == 4381)
     }
 }
+
+struct InstallationHistoryTests {
+    @Test func separatesConnectionFromHistory() throws {
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var history = InstallationHistory(defaults: defaults)
+        #expect(history.last == nil)
+        InstallationHistory.markPending(defaults: defaults)
+        let choice = try #require(SleepTimeout(rawValue: 75))
+        history.complete(choice, registry: 42)
+        #expect(history.applied(to: 42) == choice)
+        #expect(history.applied(to: 43) == nil)
+        #expect(history.applied(to: nil) == nil)
+        var reopened = InstallationHistory(defaults: defaults)
+        #expect(reopened.applied(to: 42) == nil)
+        #expect(reopened.last?.option == choice)
+        InstallationHistory.markPending(defaults: defaults)
+        let interrupted = InstallationHistory(defaults: defaults)
+        #expect(interrupted.unconfirmed)
+        #expect(interrupted.last?.option == choice)
+        reopened.complete(.stock, registry: 44)
+        #expect(reopened.applied(to: 44) == .stock)
+        #expect(!InstallationHistory(defaults: defaults).unconfirmed)
+    }
+}

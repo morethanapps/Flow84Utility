@@ -217,3 +217,19 @@ struct BluetoothTests {
         check([other], .unsupported)
     }
 }
+
+struct USBAccessTests {
+    @Test func accessDeniedBeforeTransfer() throws {
+        try USBInstaller.checkOpen(0, mode: "일반 모드")
+        do {
+            try USBInstaller.checkOpen(Int32(bitPattern: 0xe00002e2), mode: "일반 모드")
+            Issue.record("Access denial must stop installation")
+        } catch {
+            #expect(error.localizedDescription.contains("USB 접근을 거부"))
+        }
+        let session = USBInstaller(port: 0, originalRegistry: 0)
+        #expect(throws: BeforeTransferError.self) {
+            try session.install(stock: Data(), option: .hour) { _ in }
+        }
+    }
+}
