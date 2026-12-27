@@ -1,8 +1,50 @@
 import SwiftUI
+import IOKit.hid
 import UniformTypeIdentifiers
+
+enum InputAccess: String {
+    case granted = "허용됨"
+    case denied = "거부됨"
+    case unknown = "허용 미확인"
+
+    static func current() -> Self {
+        switch IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) {
+        case kIOHIDAccessTypeGranted: .granted
+        case kIOHIDAccessTypeDenied: .denied
+        default: .unknown
+        }
+    }
+}
 
 @MainActor @Observable
 final class MainViewModel {
+    private(set) var history = InstallationHistory()
+    private(set) var result: InstallResult?
+    let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
+    private(set) var access = InputAccess.current()
+
+    func refreshAccess() {
+        let current = InputAccess.current()
+        if current != access {
+            access = current
+            log("입력 모니터링 · " + current.rawValue)
+        }
+    }
+
+    func requestInputAccess() {
+        guard !running else { return }
+        refreshAccess()
+        guard access != .granted else { return }
+        if access == .unknown {
+            _ = IOHIDRequestAccess(kIOHIDRequestTypeListenEvent)
+            refreshAccess()
+            if access == .granted { return }
+        }
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"),
+            NSWorkspace.shared.open(url) { return }
+        report("시스템 설정을 열 수 없습니다", "개인정보 보호 및 보안 → 입력 모니터링에서 이 앱을 허용하세요.")
+    }
+
     var riskNotice: RiskNotice?
     private let hid = HIDManager()
     private var stock: Data?
@@ -25,6 +67,7 @@ final class MainViewModel {
     var option: SleepTimeout? { preset ?? SleepTimeout(input: customMinutes) }
 
     private func selectionChanged() {
+        result = nil
         status = nil
         savedName = nil
         progress = nil
@@ -33,6 +76,7 @@ final class MainViewModel {
     }
 
     func monitor() {
+        log("빌드 " + build + " · 입력 모니터링 " + access.rawValue)
         hid.start { [weak self] devices in
             guard let self else { return }
             let old = inventory.devices
@@ -59,6 +103,7 @@ final class MainViewModel {
         panel.allowedContentTypes = [UTType(filenameExtension: "bin") ?? .data]
         panel.message = "Flow84 Original의 순정 BIN 파일을 선택하세요."
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        result = nil
         status = nil
         filename = url.lastPathComponent
         stock = nil
@@ -105,7 +150,11 @@ final class MainViewModel {
         guard save.runModal() == .OK, let url = save.url else { return }
         do {
             try LocalFile.create(data, at: url)
-            if !logOnly { savedName = url.lastPathComponent }
+            if !logOnly {
+                result = nil
+                status = "BIN 파일 저장 완료 · 키보드에는 적용하지 않았습니다."
+                savedName = url.lastPathComponent
+            }
             log("저장 완료 · \(url.lastPathComponent)")
         } catch {
             log(error.localizedDescription)
@@ -160,6 +209,34 @@ extension MainViewModel {
         riskNotice = RiskNotice(installation: nil)
     }
 
+    struct InstallResult {
+        let success: Bool
+        let title: String
+        let detail: String
+    }
+
+    private func report(_ title: String, _ detail: String, success: Bool = false) {
+        status = nil
+        result = InstallResult(success: success, title: title, detail: detail)
+        log(title + " · " + detail)
+    }
+
+    private func reportAccessError(_ title: String, _ error: Error) {
+        refreshAccess()
+        report(title, error.localizedDescription + " · 입력 모니터링 " + access.rawValue)
+    }
+
+    func checkUSB() {
+        guard !running, let id = targetID else { return }
+        refreshAccess()
+        do {
+            _ = try USBInstaller.capture(id: id)
+            report("USB 접근 확인 완료", "일반 모드에서 장치를 열 수 있습니다. 펌웨어는 전송하지 않았습니다.", success: true)
+        } catch {
+            reportAccessError("USB 접근 실패 · 전송 없음", error)
+        }
+    }
+
     func requestInstall() {
         guard !running, let choice = option, let id = targetID else { return }
         do {
@@ -167,7 +244,7 @@ extension MainViewModel {
             riskNotice = RiskNotice(
                 installation: .init(session: session, choice: choice, needsDownload: stock == nil))
         } catch {
-            status = error.localizedDescription
+            reportAccessError("적용 안 됨 · 전송 전 실패", error)
         }
     }
 
@@ -177,7 +254,7 @@ extension MainViewModel {
         guard targetID == request.session.originalRegistry, option == request.choice,
             request.needsDownload == (stock == nil)
         else {
-            status = "연결 또는 설정이 변경되었습니다. 다시 확인하세요."
+            report("설치 취소됨", "연결 또는 설정이 변경되었습니다. 다시 확인하세요.")
             return
         }
         prepare(choice: request.choice, session: request.session)
@@ -193,7 +270,9 @@ extension MainViewModel {
         running = true
         progress = nil
         status = nil
+        result = nil
         Task {
+            var started = false
             defer { running = false }
             do {
                 if stock == nil {
@@ -207,6 +286,7 @@ extension MainViewModel {
                     status = "순정 파일과 생성본 검증 완료"
                     return
                 }
+                started = true
                 writingFirmware = true
                 defer { writingFirmware = false }
                 status = "USB 확인 및 설치 중 · 연결을 유지하세요"
@@ -215,23 +295,28 @@ extension MainViewModel {
                     options: [.userInitiated, .idleSystemSleepDisabled], reason: "Flow84 USB update")
                 defer { ProcessInfo.processInfo.endActivity(activity) }
                 let owner = self
-                try await Task.detached(priority: .userInitiated) {
+                let registry = try await Task.detached(priority: .userInitiated) {
                     try session.install(stock: stock, option: choice) { fraction in
                         Task { @MainActor in
-                            if owner.running {
+                            if owner.writingFirmware {
                                 owner.status = "USB 전송 \(fraction.formatted(.percent)) · 연결을 유지하세요"
                             }
                         }
                     }
                 }.value
-                status = "전송 완료 · USB 일반 모드 복귀 확인. 절전 동작은 직접 확인하세요."
+                history.complete(choice, registry: registry)
+                let action = choice == .stock ? "순정 복원 완료" : "패치 적용 완료"
+                report(action + " · " + choice.title, "USB 전송과 일반 모드 복귀를 확인했습니다. 실제 절전 동작은 직접 확인해 주세요.", success: true)
+            } catch let error as BeforeTransferError {
+                report("적용 안 됨 · 펌웨어 전송 전 실패", error.localizedDescription)
             } catch {
-                status =
-                    stock == nil
-                    ? "다운로드 또는 검증 실패 · 순정 파일을 직접 선택하세요. \(error.localizedDescription)"
-                    : "설치 미확인 · 재시도 전에 진단에서 USB 상태를 확인하세요. \(error.localizedDescription)"
+                if started {
+                    history = InstallationHistory()
+                    report("적용 여부 확인 필요", "진단에서 USB 상태를 확인하세요. " + error.localizedDescription)
+                } else {
+                    report(session == nil ? "파일 준비 실패" : "설치 시작 실패", "다운로드 또는 검증 실패 · " + error.localizedDescription)
+                }
             }
-            if let status { log(status) }
         }
     }
 }
