@@ -61,7 +61,19 @@ struct Endpoint {
 func requireOK(_ status: IOReturn, _ what: String) throws {
     if status != kIOReturnSuccess { throw Stop(what + String(format: " 0x%08x", status)) }
 }
+struct BeforeTransferError: LocalizedError {
+    let errorDescription: String?
+    init(_ cause: Error) { errorDescription = cause.localizedDescription }
+}
+
 struct USBInstaller: Sendable {
+    static func checkOpen(_ status: IOReturn, mode: String) throws {
+        if status == kIOReturnNotPermitted {
+            throw Stop("macOS가 USB 접근을 거부했습니다. (\(mode) · 0xe00002e2)")
+        }
+        try requireOK(status, "open " + mode)
+    }
+
     let port: Int
     let originalRegistry: UInt64
 
@@ -69,19 +81,32 @@ struct USBInstaller: Sendable {
         guard let endpoint = try Endpoint.find(), endpoint.info.id == id else { throw Stop("USB 연결이 변경되었습니다.") }
         let session = Self(port: endpoint.location, originalRegistry: id)
         try session.checkNormal(endpoint)
+        try checkOpen(IOHIDDeviceOpen(endpoint.device, 0), mode: "일반 모드")
+        IOHIDDeviceClose(endpoint.device, 0)
         return session
     }
 
-    func install(stock: Data, option: SleepTimeout, progress: (Double) -> Void) throws {
-        let image = try FirmwareImage(stock: stock, option: option)
-        let reports = try UpdatePacketBuilder.reports(for: image)
-        guard reports.count == 4381 else { throw Stop("패킷 수 오류") }
-        var mock = MockTransport()
-        try UpdateSimulation.run(image, transport: &mock)
-        guard let device = try Endpoint.find() else { throw Stop("USB 연결을 확인하세요.") }
-        try enter(device, stock: stock)
-        try transfer(waitFor(.bootloader), reports, progress: progress)
-        try checkNormal(waitFor(.normal))
+    func install(stock: Data, option: SleepTimeout, progress: (Double) -> Void) throws -> UInt64 {
+        var uploading = false
+        do {
+            let image = try FirmwareImage(stock: stock, option: option)
+            let reports = try UpdatePacketBuilder.reports(for: image)
+            guard reports.count == 4381 else { throw Stop("패킷 수 오류") }
+            var mock = MockTransport()
+            try UpdateSimulation.run(image, transport: &mock)
+            guard let device = try Endpoint.find() else { throw Stop("USB 연결을 확인하세요.") }
+            try enter(device, stock: stock)
+            try transfer(waitFor(.bootloader), reports, beforeUpload: {
+                InstallationHistory.markPending()
+                uploading = true
+            }, progress: progress)
+        } catch {
+            if !uploading { throw BeforeTransferError(error) }
+            throw error
+        }
+        let returned = try waitFor(.normal)
+        try checkNormal(returned)
+        return returned.info.id
     }
 
     func checkNormal(_ e: Endpoint) throws {
@@ -117,7 +142,7 @@ struct USBInstaller: Sendable {
         guard e.info.id == originalRegistry, command == Data([8, 13]) + Data(count: 14) + Data([0x40]),
             command.reduce(UInt8(0), &+) == 0x55
         else { throw Stop("identity or command mismatch") }
-        try requireOK(IOHIDDeviceOpen(e.device, 0), "open normal")
+        try Self.checkOpen(IOHIDDeviceOpen(e.device, 0), mode: "일반 모드")
         defer { IOHIDDeviceClose(e.device, 0) }
         try setReport(e, command)
     }
@@ -211,11 +236,11 @@ struct USBInstaller: Sendable {
         }
     }
 
-    func transfer(_ e: Endpoint, _ reports: [Data], progress: (Double) -> Void) throws {
+    func transfer(_ e: Endpoint, _ reports: [Data], beforeUpload: () -> Void, progress: (Double) -> Void) throws {
         guard e.info.mode == .bootloader, e.location == port,
             IOHIDDeviceGetProperty(e.device, "MaxOutputReportSize" as CFString) as? Int == 49
         else { throw Stop("bootloader mismatch") }
-        try requireOK(IOHIDDeviceOpen(e.device, 0), "open bootloader")
+        try Self.checkOpen(IOHIDDeviceOpen(e.device, 0), mode: "부트로더")
         let input = InputQueue()
         input.start(e.device)
         defer {
@@ -225,6 +250,7 @@ struct USBInstaller: Sendable {
             IOHIDDeviceClose(e.device, 0)
             withExtendedLifetime(input) {}
         }
+        beforeUpload()
         try Self.upload(
             reports,
             send: { packet in
