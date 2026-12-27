@@ -17,14 +17,14 @@ struct Flow84UtilityApp: App {
         Window("Flow84 Utility", id: "main") {
             ContentView(model: model)
                 .background(MainWindowLifecycle(locked: model.writingFirmware))
-                .frame(minWidth: 516, minHeight: 540)
+                .frame(minWidth: 470, minHeight: 460)
                 .disabled(model.running)
                 .onAppear {
                     delegate.model = model
                     model.monitor()
                 }
         }
-        .defaultSize(width: 570, height: 690)
+        .defaultSize(width: 500, height: 510)
         .commands {
             CommandGroup(replacing: .appTermination) {
                 Button("Flow84 Utility 종료") { NSApp.terminate(nil) }.keyboardShortcut("q").disabled(
