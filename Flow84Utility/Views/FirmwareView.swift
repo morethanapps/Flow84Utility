@@ -31,7 +31,7 @@ struct FirmwareView: View {
                     HashView(name: "생성본", digest: image.hash)
                 }
                 if let saved = model.savedName {
-                    Label("저장 완료 · \(saved)", systemImage: "checkmark").lineLimit(1)
+                    Label("파일 저장 완료 · \(saved)", systemImage: "checkmark").lineLimit(1)
                 }
             } else if let failure = model.failure {
                 Label(failure, systemImage: "xmark.octagon.fill").foregroundStyle(.red)

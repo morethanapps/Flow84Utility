@@ -2,7 +2,12 @@ import SwiftUI
 
 struct ContentView: View {
     @Bindable var model: MainViewModel
+    @State private var firmwareShown = false
     @Environment(\.openWindow) private var openWindow
+
+    private var needsPermission: Bool {
+        model.targetID != nil && model.access != .granted && !model.running
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -13,7 +18,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
                         Text("Flow84 Utility").font(.title2.bold())
-                        Text("비공식 앱").font(.caption.bold()).foregroundStyle(.secondary)
+                        Text("Lofree 비공식 앱").font(.caption.bold()).foregroundStyle(.secondary)
                             .padding(.horizontal, 7).padding(.vertical, 3)
                             .background(.secondary.opacity(0.12), in: Capsule())
                     }
@@ -21,52 +26,105 @@ struct ContentView: View {
                         Circle().fill(model.inventory.compatibility.tint)
                             .frame(width: 7, height: 7)
                         Text(model.inventory.status)
-                        Text("·  펌웨어 \(model.inventory.selected?.firmwareLabel ?? "확인 불가")")
+                        Text("· " + model.inventory.compatibility.title)
                     }.font(.callout).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button {
-                    openWindow(id: "diagnostics")
+                Menu {
+                    Button("USB 접근 확인") { model.checkUSB() }
+                        .disabled(model.targetID == nil)
+                    Button("Finder에서 이 앱 보기") {
+                        NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
+                    }
+                    Divider()
+                    Button("기기 정보 및 펌웨어…") { firmwareShown = true }
+                    Button("진단…") { openWindow(id: "diagnostics") }
+                    Button("위험 안내…") { model.showRisk() }
+                    Divider()
+                    Text("빌드 " + model.build + " · 입력 모니터링 " + model.access.rawValue)
                 } label: {
-                    Label("진단", systemImage: "waveform.path.ecg")
+                    Label("추가 옵션", systemImage: "ellipsis.circle")
+                        .labelStyle(.iconOnly).font(.title2)
                 }
-            }.padding(.horizontal, 20).padding(.vertical, 10)
-
-            Text(RiskNotice.disclaimer)
-                .font(.callout).foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 20).padding(.bottom, 10)
+                .menuStyle(.borderlessButton).menuIndicator(.hidden)
+                .fixedSize().help("USB 접근 확인, 펌웨어 파일 관리 및 진단")
+            }.padding(.horizontal, 20).padding(.vertical, 12)
 
             Form {
-                DeviceInfoView(inventory: model.inventory)
+                if needsPermission {
+                    Label("USB 통신에 입력 모니터링 권한이 필요합니다.\n시스템 설정에서 Flow84 Utility를 허용한 뒤 앱을 다시 실행하세요.", systemImage: "lock.fill")
+                        .font(.callout).foregroundStyle(.primary, .orange)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if model.targetID == nil && !model.running {
+                    Text(model.inventory.compatibility.detail)
+                        .font(.callout).fixedSize(horizontal: false, vertical: true)
+                }
                 SleepSettingsView(model: model)
-                FirmwareView(model: model)
             }.formStyle(.grouped)
 
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                Text("패치나 순정 복원에 실패하면 키보드가 작동을 멈추고 USB로도 복구되지 않을 수 있습니다.")
+                Text("설치에 실패하면 키보드가 작동을 멈추고 복구되지 않을 수 있습니다.")
                     .font(.callout).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                Button("위험 안내") { model.showRisk() }.disabled(model.running)
             }
             .padding(.horizontal, 20).padding(.vertical, 10)
             .background(.orange.opacity(0.08))
 
-            if let status = model.status {
+            if let result = model.result {
+                let tint = result.success ? Color.green : Color.orange
+                HStack(spacing: 12) {
+                    Image(systemName: result.success ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                        .font(.title).foregroundStyle(tint)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(result.title).font(.title3.bold())
+                        Text(result.detail).font(.callout).textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 20).padding(.vertical, 12)
+                .background(tint.opacity(0.12))
+            } else if let status = model.status {
                 Text(status).font(.callout).textSelection(.enabled).padding(10)
             }
             Divider()
             HStack {
                 if model.running { ProgressView().controlSize(.small) }
                 Spacer()
-                Button("펌웨어 생성…") { model.export() }
-                    .disabled(model.running || model.image == nil)
-                    .keyboardShortcut(.defaultAction)
-                Button(model.option == .stock ? "순정 복원…" : "패치 적용…") { model.requestInstall() }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(model.running || model.option == nil || model.targetID == nil)
+                if needsPermission {
+                    Button("권한 허용…") { model.requestInputAccess() }
+                        .buttonStyle(.borderedProminent)
+                } else {
+                    Button(model.option == .stock ? "순정 복원…" : "패치 적용…") { model.requestInstall() }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(model.running || model.option == nil || model.targetID == nil)
+                }
             }.padding(.horizontal, 20).padding(.vertical, 14)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.refreshAccess()
+        }
+        .sheet(isPresented: $firmwareShown) {
+            VStack(spacing: 0) {
+                Form {
+                    DeviceInfoView(inventory: model.inventory)
+                    FirmwareView(model: model)
+                }.formStyle(.grouped)
+                if let status = model.status {
+                    Text(status).font(.callout).padding(10)
+                } else if let result = model.result, result.title == "파일 준비 실패", model.image == nil {
+                    Text(result.detail).font(.callout).padding(10)
+                }
+                Divider()
+                HStack {
+                    Button("BIN 파일 저장…") { model.export() }.disabled(model.image == nil)
+                    Spacer()
+                    Button("닫기") { firmwareShown = false }.keyboardShortcut(.cancelAction)
+                }.padding()
+            }
+            .frame(width: 530, height: 460)
+            .disabled(model.running).interactiveDismissDisabled(model.running)
         }
         .sheet(item: $model.riskNotice) { notice in
             RiskSheet(notice: notice, model: model)
@@ -148,19 +206,17 @@ struct DeviceInfoView: View {
     let inventory: DeviceInventory
     var body: some View {
         let state = inventory.compatibility
-        Section("기기 정보") {
-            LabeledContent("연결 상태", value: inventory.status)
-            LabeledContent("펌웨어 버전", value: inventory.selected?.firmwareLabel ?? "확인 불가")
+        Section {
             DisclosureGroup {
                 if inventory.selected?.mode == .normal {
                     LabeledContent("모델명", value: "Flow84 Original")
                 }
+                LabeledContent("펌웨어 버전", value: inventory.selected?.firmwareLabel ?? "확인 불가")
+                LabeledContent("백라이트 절전", value: "순정 유지")
                 Text(state.detail).font(.callout).fixedSize(horizontal: false, vertical: true)
             } label: {
-                LabeledContent("호환성 및 상세 정보") {
-                    Label(state.title, systemImage: state.symbol)
-                        .foregroundStyle(.primary, state.tint)
-                }
+                Label("호환성 및 상세 정보", systemImage: state.symbol)
+                    .foregroundStyle(.primary, state.tint)
             }
         }
     }
@@ -170,7 +226,25 @@ struct SleepSettingsView: View {
     @Bindable var model: MainViewModel
     var body: some View {
         Section {
-            Picker("Bluetooth 자동 절전 시간", selection: $model.preset) {
+            let applied = model.history.applied(to: model.targetID)
+            LabeledContent("현재 절전 시간") {
+                if model.writingFirmware {
+                    Text("적용 중…")
+                } else if let applied {
+                    Text(applied.title).font(.headline)
+                    Text("적용 기록 기준").foregroundStyle(.secondary)
+                } else {
+                    Text(model.history.unconfirmed ? "이전 설치 결과 미확인" : "기기에서 조회 불가")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            if applied == nil, let last = model.history.last {
+                LabeledContent("이 Mac의 마지막 성공 기록") {
+                    Text(last.date.formatted(date: .numeric, time: .shortened)).foregroundStyle(.secondary)
+                    Text(last.option.title).bold()
+                }
+            }
+            Picker("적용할 시간", selection: $model.preset) {
                 ForEach(SleepTimeout.presets) { option in Text(option.title).tag(Optional(option)) }
                 Text("사용자 지정…").tag(nil as SleepTimeout?)
             }
@@ -195,13 +269,11 @@ struct SleepSettingsView: View {
                         .foregroundStyle(.red)
                 }
             }
-            LabeledContent("현재 설정 → 변경 예정", value: "확인 불가 → \(model.option?.title ?? "입력 대기")")
-            LabeledContent("백라이트 절전", value: "순정 유지")
         } header: {
-            Text("절전 설정")
+            Text("Bluetooth 자동 절전")
         } footer: {
             Label(
-                "실제 Bluetooth 절전 시간은 아직 검증하지 않았습니다.",
+                "절전 시간은 이 앱의 적용 기록을 기준으로 표시합니다.",
                 systemImage: "info.circle"
             )
             .foregroundStyle(.secondary, .orange).font(.callout)

@@ -29,6 +29,8 @@ struct DiagnosticsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text(model.inventory.status).font(.headline)
+                        Text("빌드 " + model.build + " · 입력 모니터링 " + model.access.rawValue)
+                        Text(Bundle.main.bundlePath).font(.caption.monospaced()).textSelection(.enabled)
                         ForEach(model.inventory.devices) { device in Text(device.details) }
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
