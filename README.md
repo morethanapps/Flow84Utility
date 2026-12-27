@@ -2,7 +2,7 @@
 
 [Download the macOS app (Apple silicon)](https://github.com/morethanapps/Flow84Utility/releases/latest) · Choose the arm64 ZIP under Assets.
 
-**0.1.0 Beta 12 · Apple silicon · macOS 15+ · Korean UI**
+**0.1.0 Beta 13 · Apple silicon · macOS 15+ · Korean UI**
 
 An unofficial utility for the original Lofree Flow84 (OE915 v2.52). It changes two timer values in a verified firmware image. Select a preset or choose **사용자 지정…** to enter 10–240 whole minutes in one-minute steps. The default is 60 minutes. A custom value of 10 restores stock. All targets assume a 3,200 Hz clock. Actual Bluetooth sleep timing is unverified.
 

@@ -1,4 +1,4 @@
-# Flow84 Utility 0.1.0 베타 12
+# Flow84 Utility 0.1.0 베타 13
 
 [macOS 앱 다운로드](https://github.com/morethanapps/Flow84Utility/releases/latest) · Assets에서 arm64 ZIP을 선택하세요.
 
