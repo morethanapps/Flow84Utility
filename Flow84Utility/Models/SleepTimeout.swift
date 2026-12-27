@@ -41,3 +41,40 @@ struct SleepTimeout: RawRepresentable, Hashable, Identifiable, Sendable {
         return ticks
     }
 }
+
+struct InstallationHistory {
+    private static let key = "flow84.lastInstall"
+    private let defaults: UserDefaults
+    private var registry: UInt64?
+    private(set) var last: (option: SleepTimeout, date: Date)?
+    private(set) var unconfirmed: Bool
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        let record = defaults.dictionary(forKey: Self.key)
+        unconfirmed = record?["pending"] as? Bool == true
+        if let minutes = record?["minutes"] as? Int, let option = SleepTimeout(rawValue: minutes),
+           let date = record?["date"] as? Date {
+            last = (option, date)
+        }
+    }
+
+    func applied(to target: UInt64?) -> SleepTimeout? {
+        guard let registry, registry == target, !unconfirmed else { return nil }
+        return last?.option
+    }
+
+    static func markPending(defaults: UserDefaults = .standard) {
+        var record = defaults.dictionary(forKey: Self.key) ?? [:]
+        record["pending"] = true
+        defaults.set(record, forKey: Self.key)
+    }
+
+    mutating func complete(_ option: SleepTimeout, registry: UInt64) {
+        let date = Date.now
+        self.registry = registry
+        last = (option, date)
+        unconfirmed = false
+        defaults.set(["minutes": option.rawValue, "date": date], forKey: Self.key)
+    }
+}
